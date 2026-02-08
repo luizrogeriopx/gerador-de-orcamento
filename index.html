@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Orçamentos Profissional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100 p-4 md:p-8">
+
+    <div id="loader" class="fixed inset-0 bg-black bg-opacity-60 hidden z-50 flex flex-col items-center justify-center">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-blue-500 border-opacity-75 mb-4 border-r-4">
+        </div>
+        <p class="text-white font-bold text-lg animate-pulse">Processando PDF...</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg no-print">
+        <div class="flex items-center justify-between mb-6 border-b pb-4">
+            <h1 class="text-2xl font-bold text-gray-800">Novo Orçamento</h1>
+            <span class="text-sm text-gray-400">Gerador de Orçamentos</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="w-full">
+                <label class="label-title">Logomarca da Empresa</label>
+                <div class="flex items-center justify-center w-full">
+                    <label for="logoInput" class="custom-file-upload">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                        <span id="file-name">Escolher Logomarca</span>
+                        <input type="file" id="logoInput" accept="image/*" class="hidden">
+                    </label>
+                </div>
+            </div>
+            <div>
+                <label class="label-title">Dados da Sua Empresa (Rodapé)</label>
+                <textarea id="empresaInfo"
+                    placeholder="Ex: CNPJ: 00.000.000/0001-00 - Endereço: Rua X, Goiânia - Telefone: (62) 9999-9999"
+                    class="input-field h-20"></textarea>
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <h2 class="text-lg font-semibold mb-4 text-blue-600">Produtos / Serviços</h2>
+            <div id="itemsContainer">
+                <div class="item-row grid grid-cols-12 gap-2 mb-3 items-end">
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="text-xs text-gray-500 uppercase font-bold">Qtd</label>
+                        <input type="number" class="qty input-field" value="1" min="1">
+                    </div>
+                    <div class="col-span-6 md:col-span-7">
+                        <label class="text-xs text-gray-500 uppercase font-bold">Descrição</label>
+                        <input type="text" class="desc input-field" placeholder="Nome do item">
+                    </div>
+                    <div class="col-span-3 md:col-span-3">
+                        <label class="text-xs text-gray-500 uppercase font-bold">Valor Unitário (R$)</label>
+                        <input type="number" class="unit input-field" value="0.00" step="0.01">
+                    </div>
+                    <div class="col-span-1 text-right">
+                        <button type="button" onclick="this.parentElement.parentElement.remove()"
+                            class="text-red-500 hover:text-red-700 font-bold transition">X</button>
+                    </div>
+                </div>
+            </div>
+            <button id="addItem" class="btn-secondary mt-2">+ Adicionar Novo Item</button>
+        </div>
+
+        <div class="w-full md:w-1/3 mb-8">
+            <label class="label-title">Desconto (Ex: 50,00 ou 10%)</label>
+            <input type="text" id="discountInput" class="input-field" placeholder="Valor opcional">
+        </div>
+
+        <button id="btnGenerate" class="btn-primary w-full shadow-lg">GERAR E BAIXAR PDF</button>
+    </div>
+
+    <div id="pdfTemplate" class="hidden">
+        <div class="pdf-page">
+            <div class="pdf-header">
+                <img id="pdfLogo" src="" class="max-h-28 hidden mx-auto mb-4">
+            </div>
+
+            <h1 class="pdf-title">ORÇAMENTO</h1>
+
+            <table class="pdf-table">
+                <thead>
+                    <tr>
+                        <th width="10%">Qtd</th>
+                        <th width="50%">Descrição</th>
+                        <th width="20%" class="text-right">Valor Unitário</th>
+                        <th width="20%" class="text-right">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="pdfTableBody"></tbody>
+            </table>
+
+            <div class="pdf-summary-container">
+                <div class="pdf-summary-box">
+                    <div class="flex justify-between py-1">
+                        <span class="text-gray-600">Total Bruto:</span>
+                        <span id="resBruto"></span>
+                    </div>
+                    <div class="flex justify-between py-1 text-red-600 border-b">
+                        <span>Desconto:</span>
+                        <span id="resDesconto"></span>
+                    </div>
+                    <div class="flex justify-between font-bold text-xl pt-2">
+                        <span>Total Geral:</span>
+                        <span id="resTotal"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resFooter" class="pdf-footer"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+/* Configurações de formulário */
+.label-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #4b5563;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.input-field {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+/* Estilização do Botão de Upload Customizado */
+.custom-file-upload {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.custom-file-upload:hover {
+    background-color: #f1f5f9;
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+/* Ocultar o input original */
+.hidden {
+    display: none;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover { background: #1d4ed8; }
+
+.btn-secondary {
+    background: #10b981;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* --- ESTILOS DO PDF (CRÍTICO PARA NÃO TER PÁGINA EM BRANCO) --- */
+.pdf-page {
+    width: 210mm;
+    min-height: 296mm; /* Um triz menor que 297mm para evitar quebra */
+    padding: 15mm;
+    background: white;
+    margin: 0 auto;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.pdf-title {
+    text-align: center;
+    font-size: 24pt;
+    font-weight: bold;
+    margin: 30px 0;
+    color: #1f2937;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 10px;
+}
+
+.pdf-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pdf-table th {
+    background-color: #f9fafb;
+    border-bottom: 2px solid #1f2937;
+    padding: 12px 8px;
+    text-align: left;
+    font-size: 10pt;
+    text-transform: uppercase;
+}
+
+.pdf-table td {
+    border-bottom: 1px solid #f3f4f6;
+    padding: 12px 8px;
+    font-size: 10pt;
+}
+
+.pdf-summary-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.pdf-summary-box {
+    width: 280px;
+}
+
+.pdf-footer {
+    position: absolute;
+    bottom: 15mm;
+    left: 15mm;
+    right: 15mm;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 9pt;
+    color: #6b7280;
+    white-space: pre-line;
+}
+
+/* Animação Spin Customizada */
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
